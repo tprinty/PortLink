@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database";
 
 /** Routes that do not require authentication. */
-const PUBLIC_PATHS = ["/login", "/auth/callback", "/api/ingest", "/api/cron"];
+const PUBLIC_PATHS = ["/login", "/auth/callback", "/auth/confirm", "/api/ingest", "/api/cron"];
 
 function isPublicPath(pathname: string): boolean {
   return PUBLIC_PATHS.some(
