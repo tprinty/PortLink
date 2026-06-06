@@ -119,11 +119,32 @@ npm run dev
 ```
 </details>
 
+<details>
+<summary>Running on Linux?</summary>
+
+The `npm run setup` script and the manual steps above assume the Supabase CLI is installed
+globally. On Linux you may only have it as a local npm dependency after `npm install`. If
+`supabase` is not found, prefix every command with `npx`:
+
+```bash
+npm install
+npx supabase start                 # Postgres, Auth, Studio, mail server (Docker)
+cp .env.local.example .env.local   # then paste keys from `npx supabase status`
+npx supabase status                # prints the API URL + anon/service keys
+npx supabase db reset              # apply migrations + seed the device fleet
+npm run dev
+```
+
+The same applies to any `supabase` command referenced elsewhere in this README,
+CONTRIBUTING.md, or DEPLOYMENT.md — just add the `npx` prefix.
+</details>
+
 ### Troubleshooting
 
 | Symptom | Fix |
 |---------|-----|
 | `Docker is not running` | Open Docker Desktop and wait for it to finish starting, then re-run. |
+| `supabase: command not found` | If you didn't install the CLI globally, prefix commands with `npx` (e.g. `npx supabase start`). See the **Running on Linux?** section above. |
 | `supabase start` hangs on first run | It's downloading container images (~hundreds of MB). Give it a few minutes. |
 | `npm install` errors | Confirm you're on **Node.js 20+** (`node -v`). |
 | Magic-link email never arrives | In local dev it goes to **Inbucket** (http://localhost:54324), not a real inbox. |
